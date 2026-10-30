@@ -1,0 +1,233 @@
+.trans-page {
+  box-sizing: border-box;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: 32px 20px;
+  background:
+    radial-gradient(ellipse at 15% 10%, rgba(170, 59, 255, 0.13), transparent 42%),
+    radial-gradient(ellipse at 90% 90%, rgba(72, 115, 255, 0.1), transparent 38%),
+    var(--bg);
+}
+
+.trans-card {
+  box-sizing: border-box;
+  width: min(100%, 440px);
+  padding: 40px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+
+.trans-eyebrow {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.trans-card h2 {
+  margin-bottom: 8px;
+  font-size: 28px;
+}
+
+.trans-description {
+  margin: 0 0 28px;
+  color: var(--text);
+  font-size: 15px;
+}
+
+.trans-fields {
+  display: grid;
+  gap: 10px;
+}
+
+.trans-fields label {
+  margin-top: 8px;
+  color: var(--text-h);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.trans-fields input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  background: var(--bg);
+  color: var(--text-h);
+  font: inherit;
+  font-size: 15px;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.trans-fields input::placeholder {
+  color: var(--text);
+  opacity: 0.75;
+}
+
+.trans-fields input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.trans-submit,
+.show-user-button,
+.nav-link {
+  min-height: 48px;
+  margin-top: 12px;
+  padding: 0 18px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: filter 160ms ease, transform 160ms ease;
+}
+
+.trans-submit:hover:not(:disabled),
+.show-user-button:hover,
+.nav-link:hover {
+  filter: brightness(1.08);
+}
+
+.trans-submit:active:not(:disabled),
+.show-user-button:active,
+.nav-link:active {
+  transform: translateY(1px);
+}
+
+.trans-submit:focus-visible,
+.show-user-button:focus-visible,
+.nav-link:focus-visible {
+  outline: 3px solid var(--accent-border);
+  outline-offset: 3px;
+}
+
+.trans-submit:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.show-user-button {
+  background: #fff;
+  color: var(--text-h);
+  border-color: var(--border);
+}
+
+.nav-link {
+  width: fit-content;
+}
+
+.trans-user-box {
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: rgba(170, 59, 255, 0.03);
+  width: fit-content;
+  max-width: 100%;
+}
+
+.trans-user-box h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: var(--text-h);
+}
+
+.trans-user-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.trans-user-list li {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--text-h);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.trans-message,
+.trans-error {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+
+.trans-alert {
+  margin: 8px 0 0;
+  padding: 12px 14px;
+  border: 1px solid;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.trans-alert-success {
+  border-color: rgba(22, 128, 60, 0.25);
+  background: rgba(22, 128, 60, 0.1);
+  color: #16803c;
+}
+
+.trans-alert-error {
+  border-color: rgba(198, 40, 40, 0.25);
+  background: rgba(198, 40, 40, 0.1);
+  color: #c62828;
+}
+
+@media (prefers-color-scheme: dark) {
+  .trans-alert-success {
+    border-color: rgba(134, 239, 172, 0.3);
+    background: rgba(22, 128, 60, 0.18);
+    color: #86efac;
+  }
+
+  .trans-alert-error {
+    border-color: rgba(252, 165, 165, 0.3);
+    background: rgba(198, 40, 40, 0.18);
+    color: #fca5a5;
+  }
+}
+
+.trans-message {
+  color: #16803c;
+}
+
+.trans-error {
+  color: #c62828;
+}
+
+@media (max-width: 480px) {
+  .trans-page {
+    padding: 20px 14px;
+  }
+
+  .trans-card {
+    padding: 28px 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  .trans-card {
+    padding: 24px 16px;
+  }
+}
