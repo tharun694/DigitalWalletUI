@@ -30,7 +30,7 @@ id:Number(reciver_id)
 
     
     try {
-      const response = await fetch(`https://digitalwallet-1-fqty.onrender.com/${sender_id}/${reciver_id}`, {
+      const response = await fetch(`https://digitalwallet-1-fqty.onrender.com/trans/${sender_id}/${reciver_id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
