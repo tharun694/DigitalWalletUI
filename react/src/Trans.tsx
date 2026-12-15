@@ -8,7 +8,8 @@ function Trans() {
   const [reciver_id, setReciver_id] = useState<number | null>(null);
   const [pin, setPin] = useState< number | null>(null);
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
-  const [userIds,setUserIds]=useState<number[]>([]);
+  const [userIds, setUserIds] = useState<Record<string, string>>({});
+
   async function addTransaction() {
     setMessage(null);
     if (amount === null || amount <= 0 || sender_id === null || reciver_id === null || pin === null) {
@@ -29,7 +30,7 @@ id:Number(reciver_id)
 
     
     try {
-      const response = await fetch(`https://digitalwallet-1-fqty.onrender.com/trans/${sender_id}/${reciver_id}`, {
+      const response = await fetch(`https://digitalwallet-1-fqty.onrender.com/${sender_id}/${reciver_id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -63,8 +64,9 @@ id:Number(reciver_id)
     })
 
  const data= await response.json();
-setUserIds(data);
-if(userIds.length>0){
+ setUserIds(data)
+
+if(Object.keys(userIds).length>0){
   setMessage({ type: 'error', text: 'No users found.' });
 }
   }
@@ -114,16 +116,16 @@ if(userIds.length>0){
           <Link className="nav-link" to='/'>Dashboard</Link>
           <button className="show-user-button" onClick={showUser}>ShowUserIds</button>
 
-          {userIds.length > 0 && (
-            <div className="trans-user-box">
-              <h3>User IDs:</h3>
-              <ul className="trans-user-list">
-                {userIds.map((id) => (
-                  <li key={id}>{id}</li>
-                ))}
-              </ul>
-            </div>
-          )}
+          {Object.keys(userIds).length > 0 && (
+  <div className="trans-user-box">
+    <h3>User IDs:</h3>
+    <ul className="trans-user-list">
+      {Object.entries(userIds).map(([id, name]) => (
+        <li key={id}>{name} (ID: {id})</li>
+      ))}
+    </ul>
+  </div>
+)}
           {message && (
             <p className={`trans-alert trans-alert-${message.type}`} role={message.type === 'error' ? 'alert' : 'status'}>
               {message.text}
